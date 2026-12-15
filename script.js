@@ -263,7 +263,13 @@ document.addEventListener('DOMContentLoaded', () => {
             materialsGrid.innerHTML = materials.length
                 ? materials.map(material => {
                     const isArchive = isArchiveFile(material.file);
-                    const iconClass = material.type === 'image' ? 'ph-image' : isArchive ? 'ph-file' : 'ph-file-pdf';
+                    const iconClass = material.type === 'image'
+                        ? 'ph-image'
+                        : material.type === 'html'
+                            ? 'ph-browser'
+                            : isArchive
+                                ? 'ph-file'
+                                : 'ph-file-pdf';
                     const action = isArchive
                         ? `<a class="btn" href="${escapeHTML(material.file)}" download><i class="ph ph-download-simple"></i> Descargar</a>`
                         : `<button class="btn" type="button" data-title="${escapeHTML(material.title)}" data-file="${escapeHTML(material.file)}"><i class="ph ph-eye"></i> Visualizar</button>`;

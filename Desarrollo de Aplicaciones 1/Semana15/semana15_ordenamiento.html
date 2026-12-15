@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Semana 15 · Ordenación y Búsqueda | Portafolio UPLA — Condori Moreno Joshep Emerson</title>
+<style>
+  :root {
+    --bg-deep: #041322;
+    --bg-panel: #061a2e;
+    --bg-card: #082038;
+    --bg-card-hover: #0b2947;
+    --border-subtle: rgba(56, 189, 248, 0.18);
+    --border-strong: rgba(56, 189, 248, 0.45);
+    --cyan: #38bdf8;
+    --cyan-glow: rgba(56, 189, 248, 0.35);
+    --emerald: #22c55e;
+    --emerald-glow: rgba(34, 197, 94, 0.45);
+    --coral: #f43f5e;
+    --coral-glow: rgba(244, 63, 94, 0.45);
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --editor-bg: #161b26;
+    --editor-bar: #1e2433;
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-deep);
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.14), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.09), transparent 40%),
+      linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* ===== TOP NAVBAR (ESTILO PORTAFOLIO UPLA) ===== */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    background: rgba(4, 19, 34, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-main);
+  }
+
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: #fff;
+    box-shadow: 0 0 18px rgba(14, 165, 233, 0.45);
+  }
+
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-title { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--cyan); }
+  .brand-sub { font-size: 11px; color: var(--text-muted); letter-spacing: 0.4px; }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(8, 32, 56, 0.9);
+    border: 1px solid var(--border-subtle);
+    padding: 5px;
+    border-radius: 999px;
+  }
+
+  .nav-pill {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 18px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+  }
+
+  .nav-pill:hover { color: #fff; }
+  .nav-pill.active {
+    background: #ffffff;
+    color: #041322;
+    box-shadow: 0 2px 12px rgba(255, 255, 255, 0.2);
+  }
+
+  .back-btn {
+    text-decoration: none;
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(8, 32, 56, 0.6);
+    transition: all 0.2s ease;
+  }
+  .back-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 1180px;
+    margin: 28px auto 60px;
+    padding: 0 20px;
+  }
+
+  .unit-panel {
+    background: rgba(6, 26, 46, 0.78);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .unit-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 24px;
+  }
+
+  .unit-left { display: flex; align-items: center; gap: 16px; }
+  .unit-num {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    border: 1px solid var(--border-strong);
+    background: rgba(14, 165, 233, 0.1);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--cyan);
+    font-family: var(--font-mono);
+  }
+
+  .unit-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--cyan);
+  }
+
+  .unit-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: #fff;
+  }
+
+  .unit-meta { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  .student-chip {
+    background: rgba(8, 32, 56, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: right;
+  }
+  .student-chip small { display: block; font-size: 10px; letter-spacing: 1px; color: var(--cyan); text-transform: uppercase; }
+  .student-chip strong { font-size: 13px; color: #fff; }
+
+  .intro-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 22px;
+  }
+
+  /* ===== CARDS GRID ===== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 820px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .navbar { flex-wrap: wrap; gap: 12px; justify-content: center; }
+  }
+
+  .sim-card {
+    background: rgba(8, 32, 56, 0.72);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: all 0.22s ease;
+  }
+
+  .sim-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(14, 165, 233, 0.16);
+  }
+
+  .card-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+  .badge-box {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: rgba(56, 189, 248, 0.1);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  .badge-box.zip {
+    border-color: rgba(34, 197, 94, 0.45);
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--emerald);
+  }
+
+  .card-info h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .card-info p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .card-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+  .btn-primary {
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #041322;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
+  }
+
+  .btn-outline {
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--cyan);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .btn-outline:hover { background: rgba(56, 189, 248, 0.12); color: #fff; }
+
+  .sim-card.full-span { grid-column: 1 / -1; }
+
+  /* ===== MODAL OVERLAY ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(2, 10, 18, 0.88);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .sim-modal {
+    width: 100%;
+    max-width: 820px;
+    background: #0c1320;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 22px 24px 20px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(56, 189, 248, 0.12);
+    position: relative;
+    max-height: 95vh;
+    overflow-y: auto;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(15, 23, 42, 0.8);
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { color: #fff; border-color: var(--coral); background: rgba(244, 63, 94, 0.2); }
+
+  /* ===== TIKTOK HEADER & TELEMETRY ===== */
+  .tt-header { text-align: center; margin-bottom: 14px; padding-top: 4px; }
+  .tt-title {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+  }
+  .tt-subtitle {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .tt-counters {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tt-counter-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px;
+    padding: 7px 16px;
+    min-width: 175px;
+    justify-content: space-between;
+  }
+  .tt-counter-box span.lbl {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    text-transform: uppercase;
+  }
+  .tt-counter-box span.val {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--amber);
+  }
+
+  /* ===== TOOLBAR (DATASET, SPEED, AUDIO) ===== */
+  .sim-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tool-group label { color: var(--text-muted); font-weight: 600; font-size: 11.5px; }
+  .tool-select, .tool-btn {
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    cursor: pointer;
+  }
+  .tool-btn.active { background: var(--cyan); color: #041322; font-weight: 700; }
+
+  /* ===== MECHANICAL CRANE + BARS STAGE ===== */
+  .stage-wrapper {
+    position: relative;
+    width: 100%;
+    height: 245px;
+    margin-bottom: 14px;
+    padding: 0 10px;
+    user-select: none;
+  }
+
+  .crane-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .bars-floor {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+    height: 165px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    padding-bottom: 4px;
+    z-index: 2;
+  }
+
+  .bar-col {
+    flex: 1;
+    max-width: 72px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+  }
+
+  .bar-rect {
+    width: 100%;
+    border-radius: 6px 6px 3px 3px;
+    background: rgba(51, 65, 85, 0.55);
+    border: 1.5px solid rgba(167, 139, 250, 0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    position: relative;
+  }
+
+  .bar-rect.comparing {
+    background: rgba(14, 165, 233, 0.32);
+    border-color: var(--cyan);
+    box-shadow: 0 0 18px var(--cyan-glow);
+  }
+
+  .bar-rect.swapping {
+    background: rgba(244, 63, 94, 0.65);
+    border-color: #fb7185;
+    box-shadow: 0 0 22px var(--coral-glow);
+    transform: translateY(-4px);
+  }
+
+  .bar-rect.sorted {
+    background: rgba(34, 197, 94, 0.55);
+    border-color: #4ade80;
+    box-shadow: 0 0 20px var(--emerald-glow);
+  }
+
+  .bar-underline {
+    width: 100%;
+    height: 3px;
+    border-radius: 3px;
+    margin-top: 4px;
+    background: transparent;
+    transition: background-color 0.25s, box-shadow 0.25s;
+  }
+  .bar-underline.sorted {
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80;
+  }
+
+  .bar-idx {
+    position: absolute;
+    bottom: -18px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #64748b;
+  }
+
+  .aux-pill {
+    position: absolute;
+    top: 28px;
+    left: 16px;
+    z-index: 6;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--amber);
+    display: none;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.2);
+  }
+  .aux-pill.visible { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ===== MACOS CODE EDITOR ===== */
+  .code-window {
+    background: var(--editor-bg);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    margin-bottom: 12px;
+  }
+
+  .code-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    background: var(--editor-bar);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #ef4444; }
+  .dot.y { background: #f59e0b; }
+  .dot.g { background: #22c55e; }
+
+  .file-tab {
+    background: #272f42;
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 6px;
+  }
+
+  .code-body {
+    padding: 10px 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    overflow-x: auto;
+  }
+
+  .code-line {
+    display: flex;
+    align-items: center;
+    padding: 1px 14px 1px 0;
+    border-left: 3px solid transparent;
+    transition: background-color 0.15s;
+    white-space: pre;
+  }
+
+  .code-line.active {
+    background: rgba(148, 163, 184, 0.14);
+    border-left-color: #f59e0b;
+  }
+
+  .ln {
+    width: 36px;
+    text-align: right;
+    padding-right: 14px;
+    color: #475569;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .code-text { flex: 1; color: #e2e8f0; }
+  .inline-eval {
+    margin-left: 16px;
+    font-weight: 700;
+    color: var(--amber);
+    font-size: 12px;
+  }
+
+  /* Syntax colors */
+  .kw { color: #c084fc; }
+  .tp { color: #38bdf8; }
+  .fn { color: #4ade80; }
+  .nu { color: #fbbf24; }
+  .st { color: #fda4af; }
+  .cm { color: #64748b; font-style: italic; }
+
+  .code-statusbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #121722;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .vars-left { color: #cbd5e1; display: flex; gap: 16px; flex-wrap: wrap; }
+  .vars-right { color: var(--amber); font-weight: 700; }
+
+  /* ===== NARRATIVE CAPTION (TIKTOK SUBTITLE) ===== */
+  .caption-bar {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #e2e8f0;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    background: rgba(8, 32, 56, 0.55);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== PLAYBACK CONTROLS ===== */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .ctrl-btns { display: flex; gap: 8px; align-items: center; }
+  .ctrl-btn {
+    background: #162235;
+    border: 1px solid var(--border-subtle);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .ctrl-btn:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.15); }
+  .ctrl-btn.play {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #041322;
+    border: none;
+    min-width: 112px;
+  }
+
+  .scrubber-wrap {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .scrubber { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  .step-lbl { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+  /* ===== CODE VIEWER MODAL ===== */
+  .code-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .code-tab-btn {
+    background: #0f172a;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .code-tab-btn.active { background: var(--cyan); color: #041322; font-weight: 700; border-color: var(--cyan); }
+  .raw-code-pre {
+    background: var(--editor-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 16px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: #e2e8f0;
+    overflow: auto;
+    max-height: 55vh;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR UPLA -->
+  <header class="navbar">
+    <a class="brand" href="../../tareas.html">
+      <div class="brand-badge">UPLA</div>
+      <div class="brand-text">
+        <span class="brand-title">PORTAFOLIO UNIVERSITARIO</span>
+        <span class="brand-sub">Algoritmos y Estructura de Datos</span>
+      </div>
+    </a>
+
+    <nav class="nav-pills">
+      <a class="nav-pill" href="../../index.html">Inicio</a>
+      <a class="nav-pill active" href="../../tareas.html">Semanas</a>
+      <a class="nav-pill" href="../../perfil.html">Perfil</a>
+    </nav>
+
+    <a class="back-btn" href="../../tareas.html">← Volver a Semanas</a>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="unit-panel">
+      <div class="unit-header">
+        <div class="unit-left">
+          <div class="unit-num">15</div>
+          <div>
+            <div class="unit-kicker">Unidad IV · Semana 15</div>
+            <h1 class="unit-title">Métodos de Ordenamiento de Datos con Java</h1>
+            <div class="unit-meta">Laboratorio interactivo con simulaciones paso a paso y código NetBeans</div>
+          </div>
+        </div>
+        <div class="student-chip">
+          <small>Estudiante</small>
+          <strong>Condori Moreno Joshep Emerson</strong>
+        </div>
+      </div>
+
+      <p class="intro-text">
+        Entregas de la semana: 6 simulaciones animadas línea por línea con visualizador mecánico, evaluación booleana en vivo y proyecto fuente para Apache NetBeans.
+      </p>
+
+      <div class="cards-grid">
+        <!-- 1.1 -->
+        <article class="sim-card">
+          <div class="card-left">
+            <div class="badge-box">SIM</div>
+            <div class="card-info">
+              <h3>Simulación 1.1 · Registro de calificaciones</h3>
+              <p>Recorre el arreglo con ciclo for y halla la nota más alta y la más baja.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="openSim('sim11')">Ver simulación</button>
+          </div>
+        </article>
+
+        <!-- 1.2 -->
+        <article class="sim-card">
+          <div class="card-left">
+            <div class="badge-box">SIM</div>
+            <div class="card-info">
+              <h3>Simulación 1.2 · Sistema de notas</h3>
+              <p>Índices, propiedad .length y modificación de la nota del tercer estudiante.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="openSim('sim12')">Ver simulación</button>
+          </div>
+        </article>
+
+        <!-- 1.3 -->
+        <article class="sim-card">
+          <div class="card-left">
+            <div class="badge-box">SIM</div>
+            <div class="card-info">
+              <h3>Simulación 1.3 · Comparar e intercambiar</h3>
+              <p>La variable auxiliar en acción: guardar, copiar y completar el intercambio.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="openSim('sim13')">Ver simulación</button>
+          </div>
+        </article>
+
+        <!-- 2.1 Ascendente -->
+        <article class="sim-card">
+          <div class="card-left">
+            <div class="badge-box">SIM</div>
+            <div class="card-info">
+              <h3>Simulación 2.1 · Bubble Sort ascendente</h3>
+              <p>Pasada por pasada: el número mayor de cada pasada sube al final.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="openSim('sim21asc')">Ver simulación</button>
+          </div>
+        </article>
+
+        <!-- 2.1 Descendente -->
+        <article class="sim-card">
+          <div class="card-left">
+            <div class="badge-box">SIM</div>
+            <div class="card-info">
+              <h3>Simulación 2.1 · Bubble Sort descendente</h3>
+              <p>El mismo algoritmo con el operador &lt; ordena de mayor a menor.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="openSim('sim21desc')">Ver simulación</button>
+          </div>
+        </article>
+
+        <!-- 2.1 Optimizado -->
+        <article class="sim-card">
+          <div class="card-left">
+            <div class="badge-box">SIM</div>
+            <div class="card-info">
+              <h3>Simulación 2.1 · Bubble Sort optimizado (reto)</h3>
+              <p>Con boolean intercambio se detiene cuando una pasada no cambia nada.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="openSim('sim21opt')">Ver simulación</button>
+          </div>
+        </article>
+
+        <!-- ZIP NetBeans -->
+        <article class="sim-card full-span">
+          <div class="card-left">
+            <div class="badge-box zip">ZIP</div>
+            <div class="card-info">
+              <h3>Código Java — Proyecto NetBeans OrdenamientoDatos</h3>
+              <p>Semana15_CondoriMoreno.zip · Incluye RegistroCalificaciones, SistemaNotas, SistemaIntercambio y SistemaOrdenamiento.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-outline" onclick="openCodeModal()">Ver código</button>
+            <a class="btn-primary" href="Semana15_CondoriMoreno.zip" download="Semana15_CondoriMoreno.zip">Descargar .zip</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== SIMULATOR MODAL (ESTILO TIKTOK MECÁNICO) ===== -->
+  <div class="modal-overlay" id="simModal">
+    <div class="sim-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeSim()" title="Cerrar (Esc)">×</button>
+
+      <div class="tt-header">
+        <div class="tt-title" id="simTitle">BUBBLE SORT</div>
+        <div class="tt-subtitle" id="simSubtitle">ORDENAMIENTO BURBUJA</div>
+        <div class="tt-counters">
+          <div class="tt-counter-box">
+            <span class="lbl" id="lblCounter1">COMPARACIONES</span>
+            <span class="val" id="valCounter1">0</span>
+          </div>
+          <div class="tt-counter-box">
+            <span class="lbl" id="lblCounter2">INTERCAMBIOS</span>
+            <span class="val" id="valCounter2">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-toolbar">
+        <div class="tool-group" id="datasetGroup">
+          <label for="datasetSelect">Datos:</label>
+          <select id="datasetSelect" class="tool-select" onchange="changeDataset()">
+            <option value="tiktok">TikTok (8 datos)</option>
+            <option value="guia">Guía UPLA</option>
+            <option value="casi">Casi ordenado</option>
+            <option value="random">Aleatorio</option>
+          </select>
+        </div>
+        <div class="tool-group">
+          <label>Velocidad:</label>
+          <button class="tool-btn" data-speed="1200" onclick="setSpeed(1200, this)">0.5x</button>
+          <button class="tool-btn active" data-speed="700" onclick="setSpeed(700, this)">1x</button>
+          <button class="tool-btn" data-speed="380" onclick="setSpeed(380, this)">1.8x</button>
+          <button class="tool-btn" data-speed="180" onclick="setSpeed(180, this)">3x</button>
+        </div>
+        <div class="tool-group">
+          <button class="tool-btn active" id="audioBtn" onclick="toggleAudio()">🔊 Sonido</button>
+        </div>
+      </div>
+
+      <!-- STAGE CON GRÚA MECÁNICA SVG -->
+      <div class="stage-wrapper" id="stageWrapper">
+        <div class="aux-pill" id="auxPill">temporal = <strong id="auxVal">-</strong></div>
+        <svg class="crane-svg" id="craneSvg" viewBox="0 0 760 245" preserveAspectRatio="none">
+          <!-- Riel superior -->
+          <line x1="16" y1="22" x2="744" y2="22" stroke="rgba(148,163,184,0.45)" stroke-width="2" />
+          <!-- Grupo de la grúa -->
+          <g id="craneGroup" opacity="0">
+            <!-- Brazos izquierdo y derecho -->
+            <line id="armL1" x1="380" y1="22" x2="340" y2="120" stroke="#94a3b8" stroke-width="2" />
+            <line id="armL2" x1="392" y1="22" x2="352" y2="120" stroke="#94a3b8" stroke-width="2" />
+            <line id="armR1" x1="398" y1="22" x2="438" y2="120" stroke="#94a3b8" stroke-width="2" />
+            <line id="armR2" x1="410" y1="22" x2="450" y2="120" stroke="#94a3b8" stroke-width="2" />
+            <!-- Pinzas (grippers) -->
+            <rect id="gripL" x="320" y="116" width="52" height="10" rx="3" fill="#1e293b" stroke="#a78bfa" stroke-width="1.6" />
+            <rect id="gripR" x="418" y="116" width="52" height="10" rx="3" fill="#1e293b" stroke="#a78bfa" stroke-width="1.6" />
+            <!-- Carro superior en riel -->
+            <rect id="carriage" x="364" y="14" width="62" height="16" rx="5" fill="#1e293b" stroke="#a78bfa" stroke-width="1.8" />
+            <circle id="carriageDot" cx="395" cy="22" r="3.5" fill="#f43f5e" />
+          </g>
+        </svg>
+        <div class="bars-floor" id="barsFloor"></div>
+      </div>
+
+      <!-- EDITOR MACOS -->
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <div class="file-tab" id="codeFilename">SistemaOrdenamiento.java</div>
+        </div>
+        <div class="code-body" id="codeBody"></div>
+        <div class="code-statusbar">
+          <div class="vars-left" id="varsLeft">n = 0 &nbsp; i = 0 &nbsp; j = 0</div>
+          <div class="vars-right" id="varsRight">listo</div>
+        </div>
+      </div>
+
+      <!-- SUBTÍTULO NARRATIVO -->
+      <div class="caption-bar" id="captionBar">PRESIONA REPRODUCIR PARA INICIAR LA SIMULACIÓN</div>
+
+      <!-- CONTROLES -->
+      <div class="controls-bar">
+        <div class="ctrl-btns">
+          <button class="ctrl-btn" onclick="resetSim()" title="Reiniciar">↺</button>
+          <button class="ctrl-btn" onclick="stepPrev()" title="Paso anterior (←)">◀</button>
+          <button class="ctrl-btn play" id="playBtn" onclick="togglePlay()">▶ Reproducir</button>
+          <button class="ctrl-btn" onclick="stepNext()" title="Siguiente paso (→)">▶</button>
+        </div>
+        <div class="scrubber-wrap">
+          <input type="range" class="scrubber" id="scrubber" min="0" max="0" value="0" oninput="jumpToStep(this.value)" />
+          <span class="step-lbl" id="stepLbl">0 / 0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL VISOR DE CÓDIGO NETBEANS ===== -->
+  <div class="modal-overlay" id="codeModal">
+    <div class="sim-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeCodeModal()">×</button>
+      <h2 style="font-size:18px; margin-bottom:12px; color:#fff;">Código Fuente — Proyecto NetBeans (OrdenamientoDatos)</h2>
+      <div class="code-tabs" id="rawCodeTabs"></div>
+      <pre class="raw-code-pre" id="rawCodePre"></pre>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:12px;">
+        <button class="btn-outline" id="copyCodeBtn" onclick="copyCurrentCode()">Copiar código</button>
+        <a class="btn-primary" href="Semana15_CondoriMoreno.zip" download="Semana15_CondoriMoreno.zip">Descargar .zip</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ===== AUDIO SYNTHESIZER (WEB AUDIO API) =====
+let audioCtx = null;
+let soundEnabled = true;
+
+function playTone(type, val = 10) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'compare') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(260 + val * 18, now);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === 'swap') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(340 + val * 22, now);
+      osc.frequency.exponentialRampToValueAtTime(520 + val * 15, now + 0.11);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now); osc.stop(now + 0.12);
+    } else if (type === 'sorted') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.setValueAtTime(880, now + 0.06);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.start(now); osc.stop(now + 0.16);
+    }
+  } catch (e) {}
+}
+
+function toggleAudio() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('audioBtn');
+  btn.textContent = soundEnabled ? '🔊 Sonido' : '🔇 Silencio';
+  btn.classList.toggle('active', soundEnabled);
+}
+
+// ===== SYNTAX HIGHLIGHTER SIMPLE PARA JAVA =====
+function hl(line) {
+  let s = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const cmIdx = s.indexOf('//');
+  let comment = '';
+  if (cmIdx !== -1) {
+    comment = '<span class="cm">' + s.slice(cmIdx) + '</span>';
+    s = s.slice(0, cmIdx);
+  }
+  s = s.replace(/"([^"]*)"/g, '<span class="st">"$1"</span>');
+  s = s.replace(/\b(public|static|void|for|if|else|break|return|true|false)\b/g, '<span class="kw">$1</span>');
+  s = s.replace(/\b(int|boolean|String)\b/g, '<span class="tp">$1</span>');
+  s = s.replace(/\b(ordenarAscendente|ordenarDescendente|ordenarOptimizado|intercambiar|registrarNotas|modificarNota)\b/g, '<span class="fn">$1</span>');
+  s = s.replace(/\b(\d+)\b/g, '<span class="nu">$1</span>');
+  return s + comment;
+}
+
+// ===== SIMULATIONS DEFINITIONS =====
+const CODE_TEMPLATES = {
+  sim11: {
+    title: 'REGISTRO DE CALIFICACIONES',
+    subtitle: 'LECCIÓN 1.1 · RECORRIDO FOR + MAYOR Y MENOR',
+    filename: 'RegistroCalificaciones.java',
+    c1: 'RECORRIDOS', c2: 'ACTUALIZACIONES',
+    hasDataset: false,
+    lines: [
+      'int[] notas = {14, 18, 11, 20, 15};',
+      'int mayor = notas[0], menor = notas[0];',
+      'for (int i = 0; i < notas.length; i++) {',
+      '    if (notas[i] > mayor) {',
+      '        mayor = notas[i];',
+      '    }',
+      '    if (notas[i] < menor) {',
+      '        menor = notas[i];',
+      '    }',
+      '}',
+      '// Resultado: mayor y menor encontrados'
+    ]
+  },
+  sim12: {
+    title: 'SISTEMA DE NOTAS',
+    subtitle: 'LECCIÓN 1.2 · ÍNDICES, .LENGTH Y MODIFICACIÓN',
+    filename: 'SistemaNotas.java',
+    c1: 'LECTURAS', c2: 'MODIFICACIONES',
+    hasDataset: false,
+    lines: [
+      'int[] notas = {12, 16, 9, 18, 14};',
+      'int total = notas.length; // 5 estudiantes',
+      'for (int i = 0; i < notas.length; i++) {',
+      '    System.out.println(notas[i]);',
+      '}',
+      'notas[2] = 15; // Modifica 3er estudiante',
+      'for (int i = 0; i < notas.length; i++) {',
+      '    System.out.println(notas[i]);',
+      '}'
+    ]
+  },
+  sim13: {
+    title: 'COMPARAR E INTERCAMBIAR',
+    subtitle: 'LECCIÓN 1.3 · VARIABLE AUXILIAR EN 3 PASOS',
+    filename: 'SistemaIntercambio.java',
+    c1: 'COMPARACIONES', c2: 'INTERCAMBIOS',
+    hasDataset: false,
+    lines: [
+      'int[] notas = {17, 10, 15, 8, 19};',
+      'if (notas[0] > notas[1]) {',
+      '    int temporal = notas[0]; // Paso 1: guardar',
+      '    notas[0] = notas[1];     // Paso 2: copiar',
+      '    notas[1] = temporal;     // Paso 3: completar',
+      '}',
+      'intercambiar(notas, 2, 3);',
+      '    int temporal = notas[2];',
+      '    notas[2] = notas[3];',
+      '    notas[3] = temporal;'
+    ]
+  },
+  sim21asc: {
+    title: 'BUBBLE SORT',
+    subtitle: 'LECCIÓN 2.1 · ORDENAMIENTO BURBUJA ASCENDENTE',
+    filename: 'OrdenamientoBurbuja.java',
+    c1: 'COMPARACIONES', c2: 'INTERCAMBIOS',
+    hasDataset: true,
+    lines: [
+      'void ordenarAscendente(int[] a) {',
+      '    int n = a.length;',
+      '    for (int i = 0; i < n - 1; i++) {',
+      '        for (int j = 0; j < n - 1 - i; j++) {',
+      '            if (a[j] > a[j + 1]) {',
+      '                int aux = a[j];',
+      '                a[j] = a[j + 1];',
+      '                a[j + 1] = aux;',
+      '            }',
+      '        }',
+      '    }',
+      '}'
+    ]
+  },
+  sim21desc: {
+    title: 'BUBBLE SORT DESCENDENTE',
+    subtitle: 'LECCIÓN 2.1 · OPERADOR < (MAYOR A MENOR)',
+    filename: 'BubbleSortDescendente.java',
+    c1: 'COMPARACIONES', c2: 'INTERCAMBIOS',
+    hasDataset: true,
+    lines: [
+      'void ordenarDescendente(int[] a) {',
+      '    int n = a.length;',
+      '    for (int i = 0; i < n - 1; i++) {',
+      '        for (int j = 0; j < n - 1 - i; j++) {',
+      '            if (a[j] < a[j + 1]) {',
+      '                int aux = a[j];',
+      '                a[j] = a[j + 1];',
+      '                a[j + 1] = aux;',
+      '            }',
+      '        }',
+      '    }',
+      '}'
+    ]
+  },
+  sim21opt: {
+    title: 'BUBBLE SORT OPTIMIZADO',
+    subtitle: 'RETO 2.1 · DETENCIÓN TEMPRANA CON BOOLEAN INTERCAMBIO',
+    filename: 'BubbleSortOptimizado.java',
+    c1: 'COMPARACIONES', c2: 'INTERCAMBIOS',
+    hasDataset: true,
+    lines: [
+      'void ordenarOptimizado(int[] a) {',
+      '    int n = a.length;',
+      '    for (int i = 0; i < n - 1; i++) {',
+      '        boolean intercambio = false;',
+      '        for (int j = 0; j < n - 1 - i; j++) {',
+      '            if (a[j] > a[j + 1]) {',
+      '                int aux = a[j];',
+      '                a[j] = a[j + 1];',
+      '                a[j + 1] = aux;',
+      '                intercambio = true;',
+      '            }',
+      '        }',
+      '        if (!intercambio) break; // ya ordenado',
+      '    }',
+      '}'
+    ]
+  }
+};
+
+function getDataset(mode) {
+  if (mode === 'tiktok') return [2, 5, 1, 7, 3, 6, 4, 8];
+  if (mode === 'guia') return [15, 8, 19, 11, 13];
+  if (mode === 'casi') return [8, 11, 13, 19, 15, 20];
+  return Array.from({ length: 7 }, () => Math.floor(Math.random() * 17) + 4);
+}
+
+// ===== STEP GENERATORS =====
+function buildSteps(simId, datasetKey) {
+  const steps = [];
+  const push = (arr, line, opts = {}) => {
+    steps.push({
+      arr: [...arr],
+      line,
+      compare: opts.compare || [],
+      swap: opts.swap || [],
+      sorted: opts.sorted ? [...opts.sorted] : [],
+      c1: opts.c1 ?? 0,
+      c2: opts.c2 ?? 0,
+      evalText: opts.evalText || '',
+      varsL: opts.varsL || '',
+      varsR: opts.varsR || '',
+      caption: opts.caption || '',
+      aux: opts.aux !== undefined ? opts.aux : null,
+      sound: opts.sound || null
+    });
+  };
+
+  if (simId === 'sim11') {
+    const a = [14, 18, 11, 20, 15];
+    let mayor = a[0], menor = a[0], idxMax = 0, idxMin = 0, c1 = 0, c2 = 0;
+    push(a, 0, { varsL: 'n = 5', varsR: 'arreglo creado', caption: 'SE DECLARA EL ARREGLO CON 5 CALIFICACIONES' });
+    push(a, 1, { compare: [0], varsL: 'n = 5   i = 0', varsR: 'mayor = 14 | menor = 14', caption: 'INICIALIZAMOS MAYOR Y MENOR CON NOTAS[0] = 14' });
+    for (let i = 0; i < a.length; i++) {
+      c1++;
+      push(a, 2, { compare: [i], sorted: [idxMax, idxMin], c1, c2, varsL: `n = 5   i = ${i}`, varsR: `mayor = ${mayor} | menor = ${menor}`, caption: `RECORRIDO ${i + 1}: LEYENDO ESTUDIANTE ${i + 1} (NOTA = ${a[i]})`, sound: 'compare' });
+      const isGreater = a[i] > mayor;
+      push(a, 3, { compare: [i], sorted: [idxMax, idxMin], c1, c2, evalText: `${a[i]} > ${mayor} → ${isGreater ? 'TRUE' : 'FALSE'}`, varsL: `n = 5   i = ${i}`, varsR: `mayor = ${mayor} | menor = ${menor}`, caption: `COMPARAMOS SI ${a[i]} ES MAYOR QUE ${mayor}` });
+      if (isGreater) {
+        mayor = a[i]; idxMax = i; c2++;
+        push(a, 4, { swap: [i], sorted: [idxMin], c1, c2, evalText: `mayor = ${mayor}`, varsL: `n = 5   i = ${i}`, varsR: `mayor = ${mayor} | menor = ${menor}`, caption: `NUEVA CALIFICACIÓN MÁS ALTA ENCONTRADA: ${mayor}`, sound: 'swap' });
+      }
+      const isSmaller = a[i] < menor;
+      push(a, 6, { compare: [i], sorted: [idxMax, idxMin], c1, c2, evalText: `${a[i]} < ${menor} → ${isSmaller ? 'TRUE' : 'FALSE'}`, varsL: `n = 5   i = ${i}`, varsR: `mayor = ${mayor} | menor = ${menor}`, caption: `COMPARAMOS SI ${a[i]} ES MENOR QUE ${menor}` });
+      if (isSmaller) {
+        menor = a[i]; idxMin = i; c2++;
+        push(a, 7, { swap: [i], sorted: [idxMax], c1, c2, evalText: `menor = ${menor}`, varsL: `n = 5   i = ${i}`, varsR: `mayor = ${mayor} | menor = ${menor}`, caption: `NUEVA CALIFICACIÓN MÁS BAJA ENCONTRADA: ${menor}`, sound: 'swap' });
+      }
+    }
+    push(a, 10, { sorted: [idxMax, idxMin], c1, c2, varsL: 'n = 5', varsR: `MAYOR = ${mayor} | MENOR = ${menor}`, caption: `FIN DEL RECORRIDO: NOTA ALTA = ${mayor} (POS ${idxMax}), NOTA BAJA = ${menor} (POS ${idxMin})`, sound: 'sorted' });
+    return steps;
+  }
+
+  if (simId === 'sim12') {
+    const a = [12, 16, 9, 18, 14];
+    let c1 = 0, c2 = 0;
+    push(a, 0, { varsL: 'n = 5', varsR: 'notas inicializado', caption: 'ARREGLO INICIAL: {12, 16, 9, 18, 14}' });
+    push(a, 1, { varsL: 'notas.length = 5', varsR: 'último índice = 4', caption: 'LA PROPIEDAD .LENGTH INDICA 5 ELEMENTOS (ÍNDICES 0 AL 4)' });
+    for (let i = 0; i < a.length; i++) {
+      c1++;
+      push(a, 3, { compare: [i], c1, c2, evalText: `notas[${i}] = ${a[i]}`, varsL: `n = 5   i = ${i}`, varsR: `leyendo índice ${i}`, caption: `MOSTRANDO POSICIÓN ${i}: CALIFICACIÓN ${a[i]}`, sound: 'compare' });
+    }
+    a[2] = 15; c2++;
+    push(a, 5, { swap: [2], c1, c2, evalText: '9 → 15', varsL: 'n = 5   índice = 2', varsR: 'notas[2] = 15', caption: 'MODIFICANDO CALIFICACIÓN DEL TERCER ESTUDIANTE (ÍNDICE 2) A 15', sound: 'swap' });
+    const done = [];
+    for (let i = 0; i < a.length; i++) {
+      c1++; done.push(i);
+      push(a, 7, { compare: [i], sorted: done, c1, c2, evalText: `notas[${i}] = ${a[i]}`, varsL: `n = 5   i = ${i}`, varsR: 'actualizado', caption: `RECORRIDO ACTUALIZADO · POSICIÓN ${i}: ${a[i]}`, sound: 'sorted' });
+    }
+    return steps;
+  }
+
+  if (simId === 'sim13') {
+    const a = [17, 10, 15, 8, 19];
+    let c1 = 0, c2 = 0;
+    push(a, 0, { varsL: 'n = 5', varsR: 'sin intercambios', caption: 'ARREGLO ORIGINAL: {17, 10, 15, 8, 19}' });
+    c1++;
+    push(a, 1, { compare: [0, 1], c1, c2, evalText: '17 > 10 ✓', varsL: 'pos 0 = 17   pos 1 = 10', varsR: 'condición TRUE', caption: 'COMPARAMOS POSICIONES 0 Y 1: 17 ES MAYOR QUE 10', sound: 'compare' });
+    let tmp = a[0];
+    push(a, 2, { swap: [0, 1], c1, c2, aux: tmp, evalText: 'temporal = 17', varsL: 'pos 0 = 17   pos 1 = 10', varsR: 'temporal = 17', caption: 'PASO 1: GUARDAMOS 17 EN VARIABLE AUXILIAR TEMPORAL PARA NO PERDERLO' });
+    a[0] = a[1];
+    push(a, 3, { swap: [0, 1], c1, c2, aux: tmp, evalText: 'notas[0] = 10', varsL: 'pos 0 = 10   pos 1 = 10', varsR: 'temporal = 17', caption: 'PASO 2: COPIAMOS 10 EN LA POSICIÓN 0 (EL 17 SIGUE SEGURO EN TEMPORAL)', sound: 'swap' });
+    a[1] = tmp; c2++;
+    push(a, 4, { sorted: [0, 1], c1, c2, aux: tmp, evalText: 'notas[1] = 17', varsL: 'pos 0 = 10   pos 1 = 17', varsR: 'intercambio completo', caption: 'PASO 3: COLOCAMOS TEMPORAL (17) EN LA POSICIÓN 1 · PRIMER INTERCAMBIO LISTO', sound: 'sorted' });
+
+    push(a, 6, { compare: [2, 3], sorted: [0, 1], c1, c2, evalText: 'pos 2 y 3', varsL: 'pos 2 = 15   pos 3 = 8', varsR: 'llamando intercambiar()', caption: 'INVOCAMOS AL MÉTODO REUTILIZABLE INTERCAMBIAR(NOTAS, 2, 3)', sound: 'compare' });
+    tmp = a[2];
+    push(a, 7, { swap: [2, 3], sorted: [0, 1], c1, c2, aux: tmp, evalText: 'temporal = 15', varsL: 'pos 2 = 15   pos 3 = 8', varsR: 'temporal = 15', caption: 'PASO 1: GUARDAMOS NOTAS[2] (15) EN TEMPORAL' });
+    a[2] = a[3];
+    push(a, 8, { swap: [2, 3], sorted: [0, 1], c1, c2, aux: tmp, evalText: 'notas[2] = 8', varsL: 'pos 2 = 8   pos 3 = 8', varsR: 'temporal = 15', caption: 'PASO 2: COPIAMOS NOTAS[3] (8) EN NOTAS[2]', sound: 'swap' });
+    a[3] = tmp; c2++;
+    push(a, 9, { sorted: [0, 1, 2, 3], c1, c2, aux: tmp, evalText: 'notas[3] = 15', varsL: 'pos 2 = 8   pos 3 = 15', varsR: 'resultado final', caption: 'PASO 3: RESULTADO FINAL {10, 17, 8, 15, 19}', sound: 'sorted' });
+    return steps;
+  }
+
+  // BUBBLE SORT VARIANTS (sim21asc, sim21desc, sim21opt)
+  const a = getDataset(datasetKey);
+  const n = a.length;
+  const isDesc = simId === 'sim21desc';
+  const isOpt = simId === 'sim21opt';
+  const op = isDesc ? '<' : '>';
+  const sorted = [];
+  let c1 = 0, c2 = 0;
+
+  push(a, 1, { varsL: `n = ${n}`, varsR: 'inicio', caption: `ARREGLO INICIAL DE ${n} ELEMENTOS · LISTO PARA ORDENAR` });
+
+  for (let i = 0; i < n - 1; i++) {
+    let swapped = false;
+    if (isOpt) {
+      push(a, 3, { sorted, c1, c2, varsL: `n = ${n}   i = ${i}   j = 0`, varsR: 'intercambio = false', caption: `PASADA ${i + 1}: REINICIAMOS BANDERA INTERCAMBIO = FALSE` });
+    }
+    for (let j = 0; j < n - 1 - i; j++) {
+      c1++;
+      const cond = isDesc ? a[j] < a[j + 1] : a[j] > a[j + 1];
+      const lineIf = isOpt ? 5 : 4;
+      push(a, lineIf, {
+        compare: [j, j + 1],
+        sorted,
+        c1, c2,
+        evalText: `${a[j]} ${op} ${a[j + 1]} ${cond ? '✓' : '✗'}`,
+        varsL: `n = ${n}   i = ${i}   j = ${j}`,
+        varsR: isOpt ? `intercambio = ${swapped}` : (cond ? 'intercambiar' : 'en orden'),
+        caption: `PASADA ${i + 1}: COMPARAMOS ${a[j]} Y ${a[j + 1]} · ${cond ? 'INTERCAMBIAMOS' : 'YA ESTÁN EN ORDEN'}`,
+        sound: 'compare'
+      });
+      if (cond) {
+        const aux = a[j];
+        a[j] = a[j + 1];
+        a[j + 1] = aux;
+        c2++;
+        swapped = true;
+        const lineSwap = isOpt ? 8 : 7;
+        push(a, lineSwap, {
+          swap: [j, j + 1],
+          sorted,
+          c1, c2,
+          aux,
+          evalText: `${a[j + 1]} ↔ ${a[j]}`,
+          varsL: `n = ${n}   i = ${i}   j = ${j}`,
+          varsR: isOpt ? 'intercambio = true' : `aux = ${aux}`,
+          caption: `INTERCAMBIO #${c2}: ${a[j + 1]} Y ${a[j]} CAMBIAN DE POSICIÓN USANDO AUX = ${aux}`,
+          sound: 'swap'
+        });
+      }
+    }
+    const fixedIdx = n - 1 - i;
+    sorted.push(fixedIdx);
+    const remaining = n - 1 - i;
+    if (isOpt) {
+      push(a, 12, {
+        sorted, c1, c2,
+        evalText: swapped ? 'continuar' : 'BREAK ✓',
+        varsL: `n = ${n}   i = ${i}   j = ${remaining}`,
+        varsR: `intercambio = ${swapped}`,
+        caption: swapped
+          ? `PASADA ${i + 1}: EL ${a[fixedIdx]} QUEDÓ EN SU POSICIÓN FINAL · RESTAN ${remaining} ELEMENTOS`
+          : `PASADA ${i + 1}: SIN INTERCAMBIOS · EL ARREGLO YA ESTÁ ORDENADO (BREAK TEMPRANO)`,
+        sound: 'sorted'
+      });
+      if (!swapped) {
+        const allIdx = a.map((_, idx) => idx);
+        push(a, 12, {
+          sorted: allIdx, c1, c2,
+          varsL: `n = ${n}   pasadas = ${i + 1}`,
+          varsR: '¡OPTIMIZADO!',
+          caption: `ORDENAMIENTO COMPLETADO EN ${i + 1} PASADA(S) CON ${c1} COMPARACIONES Y ${c2} INTERCAMBIOS`,
+          sound: 'sorted'
+        });
+        return steps;
+      }
+    } else {
+      push(a, 2, {
+        sorted, c1, c2,
+        varsL: `n = ${n}   i = ${i}`,
+        varsR: `fijo: a[${fixedIdx}] = ${a[fixedIdx]}`,
+        caption: `PASADA ${i + 1}: EL ${a[fixedIdx]} LLEGÓ A SU POSICIÓN DEFINITIVA · QUEDAN ${remaining} POR REVISAR`,
+        sound: 'sorted'
+      });
+    }
+  }
+  const allIdx = a.map((_, idx) => idx);
+  push(a, isOpt ? 14 : 11, {
+    sorted: allIdx, c1, c2,
+    varsL: `n = ${n}`,
+    varsR: 'completado ✓',
+    caption: `¡ARREGLO COMPLETAMENTE ORDENADO! (${c1} COMPARACIONES · ${c2} INTERCAMBIOS)`,
+    sound: 'sorted'
+  });
+  return steps;
+}
+
+// ===== RENDERER & STATE =====
+let currentSim = 'sim21asc';
+let steps = [];
+let stepIdx = 0;
+let playing = false;
+let timer = null;
+let speedMs = 700;
+
+function openSim(simId) {
+  currentSim = simId;
+  const cfg = CODE_TEMPLATES[simId];
+  document.getElementById('simTitle').textContent = cfg.title;
+  document.getElementById('simSubtitle').textContent = cfg.subtitle;
+  document.getElementById('lblCounter1').textContent = cfg.c1;
+  document.getElementById('lblCounter2').textContent = cfg.c2;
+  document.getElementById('codeFilename').textContent = cfg.filename;
+  document.getElementById('datasetGroup').style.display = cfg.hasDataset ? 'flex' : 'none';
+
+  // Render code lines
+  const codeBody = document.getElementById('codeBody');
+  codeBody.innerHTML = cfg.lines.map((ln, idx) =>
+    `<div class="code-line" id="cl-${idx}"><span class="ln">${idx + 1}</span><span class="code-text">${hl(ln)}</span><span class="inline-eval" id="ev-${idx}"></span></div>`
+  ).join('');
+
+  rebuildAndReset();
+  document.getElementById('simModal').classList.add('open');
+}
+
+function closeSim() {
+  stopPlay();
+  document.getElementById('simModal').classList.remove('open');
+}
+
+function changeDataset() {
+  rebuildAndReset();
+}
+
+function rebuildAndReset() {
+  stopPlay();
+  const ds = document.getElementById('datasetSelect').value;
+  steps = buildSteps(currentSim, ds);
+  stepIdx = 0;
+  const scrubber = document.getElementById('scrubber');
+  scrubber.max = Math.max(0, steps.length - 1);
+  scrubber.value = 0;
+  renderStep(0, false);
+}
+
+function renderStep(idx, withSound = true) {
+  const st = steps[idx];
+  if (!st) return;
+
+  document.getElementById('valCounter1').textContent = st.c1;
+  document.getElementById('valCounter2').textContent = st.c2;
+  document.getElementById('varsLeft').innerHTML = st.varsL.replace(/   /g, '&nbsp;&nbsp;&nbsp;');
+  document.getElementById('varsRight').textContent = st.varsR;
+  document.getElementById('captionBar').textContent = st.caption;
+  document.getElementById('scrubber').value = idx;
+  document.getElementById('stepLbl').textContent = `${idx + 1} / ${steps.length}`;
+
+  // Aux pill
+  const auxPill = document.getElementById('auxPill');
+  if (st.aux !== null) {
+    document.getElementById('auxVal').textContent = st.aux;
+    auxPill.classList.add('visible');
+  } else {
+    auxPill.classList.remove('visible');
+  }
+
+  // Highlight code line & inline evaluation
+  document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.inline-eval').forEach(el => el.textContent = '');
+  const activeLine = document.getElementById(`cl-${st.line}`);
+  if (activeLine) {
+    activeLine.classList.add('active');
+    const ev = document.getElementById(`ev-${st.line}`);
+    if (ev && st.evalText) ev.textContent = st.evalText;
+  }
+
+  // Render bars
+  const floor = document.getElementById('barsFloor');
+  const maxVal = Math.max(...st.arr, 1);
+  floor.innerHTML = st.arr.map((v, i) => {
+    const pct = Math.max(22, Math.round((v / maxVal) * 92));
+    let cls = '';
+    if (st.swap.includes(i)) cls = 'swapping';
+    else if (st.compare.includes(i)) cls = 'comparing';
+    else if (st.sorted.includes(i)) cls = 'sorted';
+    const uCls = st.sorted.includes(i) ? 'sorted' : '';
+    return `<div class="bar-col" data-idx="${i}">
+      <div class="bar-rect ${cls}" style="height:${pct}%">${v}</div>
+      <div class="bar-underline ${uCls}"></div>
+      <div class="bar-idx">[${i}]</div>
+    </div>`;
+  }).join('');
+
+  // Position SVG Mechanical Crane
+  requestAnimationFrame(() => updateCrane(st));
+
+  if (withSound && st.sound) {
+    const refVal = st.compare.length ? st.arr[st.compare[0]] : (st.swap.length ? st.arr[st.swap[0]] : 10);
+    playTone(st.sound, refVal);
+  }
+}
+
+function updateCrane(st) {
+  const craneGroup = document.getElementById('craneGroup');
+  const activeIndices = st.swap.length ? st.swap : st.compare;
+  if (!activeIndices.length) {
+    craneGroup.setAttribute('opacity', '0');
+    return;
+  }
+
+  const stage = document.getElementById('stageWrapper');
+  const stageRect = stage.getBoundingClientRect();
+  const cols = stage.querySelectorAll('.bar-rect');
+  const svgW = 760, svgH = 245;
+
+  const toSvg = (el) => {
+    const r = el.getBoundingClientRect();
+    const cx = ((r.left + r.width / 2 - stageRect.left) / stageRect.width) * svgW;
+    const topY = ((r.top - stageRect.top) / stageRect.height) * svgH;
+    const w = (r.width / stageRect.width) * svgW;
+    return { cx, topY, w };
+  };
+
+  const i1 = activeIndices[0];
+  const i2 = activeIndices.length > 1 ? activeIndices[1] : activeIndices[0];
+  if (!cols[i1] || !cols[i2]) return;
+
+  const p1 = toSvg(cols[i1]);
+  const p2 = toSvg(cols[i2]);
+  const midX = (p1.cx + p2.cx) / 2;
+  const gw = Math.min(54, p1.w * 0.85);
+  const strokeCol = st.swap.length ? '#fb7185' : '#38bdf8';
+
+  craneGroup.setAttribute('opacity', '1');
+  document.getElementById('carriage').setAttribute('x', midX - 31);
+  document.getElementById('carriage').setAttribute('stroke', strokeCol);
+  document.getElementById('carriageDot').setAttribute('cx', midX);
+  document.getElementById('carriageDot').setAttribute('fill', st.swap.length ? '#f43f5e' : '#38bdf8');
+
+  const g1y = Math.max(46, p1.topY - 12);
+  const g2y = Math.max(46, p2.topY - 12);
+
+  document.getElementById('gripL').setAttribute('x', p1.cx - gw / 2);
+  document.getElementById('gripL').setAttribute('y', g1y);
+  document.getElementById('gripL').setAttribute('width', gw);
+  document.getElementById('gripL').setAttribute('stroke', strokeCol);
+
+  document.getElementById('gripR').setAttribute('x', p2.cx - gw / 2);
+  document.getElementById('gripR').setAttribute('y', g2y);
+  document.getElementById('gripR').setAttribute('width', gw);
+  document.getElementById('gripR').setAttribute('stroke', strokeCol);
+
+  // Arms
+  document.getElementById('armL1').setAttribute('x1', midX - 16);
+  document.getElementById('armL1').setAttribute('x2', p1.cx - 8);
+  document.getElementById('armL1').setAttribute('y2', g1y);
+
+  document.getElementById('armL2').setAttribute('x1', midX - 4);
+  document.getElementById('armL2').setAttribute('x2', p1.cx + 8);
+  document.getElementById('armL2').setAttribute('y2', g1y);
+
+  document.getElementById('armR1').setAttribute('x1', midX + 4);
+  document.getElementById('armR1').setAttribute('x2', p2.cx - 8);
+  document.getElementById('armR1').setAttribute('y2', g2y);
+
+  document.getElementById('armR2').setAttribute('x1', midX + 16);
+  document.getElementById('armR2').setAttribute('x2', p2.cx + 8);
+  document.getElementById('armR2').setAttribute('y2', g2y);
+}
+
+// ===== PLAYBACK CONTROLS =====
+function togglePlay() {
+  if (playing) {
+    stopPlay();
+  } else {
+    if (stepIdx >= steps.length - 1) stepIdx = 0;
+    playing = true;
+    document.getElementById('playBtn').textContent = '⏸ Pausar';
+    tick();
+  }
+}
+
+function stopPlay() {
+  playing = false;
+  if (timer) clearTimeout(timer);
+  timer = null;
+  document.getElementById('playBtn').textContent = '▶ Reproducir';
+}
+
+function tick() {
+  if (!playing) return;
+  renderStep(stepIdx, true);
+  if (stepIdx < steps.length - 1) {
+    stepIdx++;
+    timer = setTimeout(tick, speedMs);
+  } else {
+    stopPlay();
+  }
+}
+
+function stepNext() {
+  stopPlay();
+  if (stepIdx < steps.length - 1) {
+    stepIdx++;
+    renderStep(stepIdx, true);
+  }
+}
+
+function stepPrev() {
+  stopPlay();
+  if (stepIdx > 0) {
+    stepIdx--;
+    renderStep(stepIdx, false);
+  }
+}
+
+function resetSim() {
+  stopPlay();
+  stepIdx = 0;
+  renderStep(0, false);
+}
+
+function jumpToStep(val) {
+  stopPlay();
+  stepIdx = parseInt(val, 10);
+  renderStep(stepIdx, false);
+}
+
+function setSpeed(ms, btn) {
+  speedMs = ms;
+  document.querySelectorAll('.tool-btn[data-speed]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  const modalOpen = document.getElementById('simModal').classList.contains('open');
+  if (!modalOpen) {
+    if (e.key === 'Escape') closeCodeModal();
+    return;
+  }
+  if (e.key === 'Escape') closeSim();
+  else if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowRight') stepNext();
+  else if (e.key === 'ArrowLeft') stepPrev();
+});
+
+// ===== RAW JAVA CODE MODAL =====
+const RAW_JAVA = {
+  'RegistroCalificaciones.java': `package ordenamientodatos;
+
+public class RegistroCalificaciones {
+    public static void main(String[] args) {
+        int[] calificaciones = {14, 18, 11, 20, 15};
+
+        System.out.println("REGISTRO DE CALIFICACIONES");
+        for (int i = 0; i < calificaciones.length; i++) {
+            System.out.println("Estudiante " + (i + 1) + ": " + calificaciones[i]);
+        }
+
+        int mayor = calificaciones[0];
+        int menor = calificaciones[0];
+        for (int i = 1; i < calificaciones.length; i++) {
+            if (calificaciones[i] > mayor) mayor = calificaciones[i];
+            if (calificaciones[i] < menor) menor = calificaciones[i];
+        }
+        System.out.println("\\nCalificacion mas alta: " + mayor);
+        System.out.println("Calificacion mas baja: " + menor);
+    }
+}`,
+  'SistemaNotas.java': `package ordenamientodatos;
+
+public class SistemaNotas {
+    public static void main(String[] args) {
+        int[] notas = {12, 16, 9, 18, 14};
+
+        System.out.println("Cantidad de estudiantes: " + notas.length);
+        for (int i = 0; i < notas.length; i++) {
+            System.out.println("Posicion " + i + ": " + notas[i]);
+        }
+
+        notas[2] = 15; // Modificar tercer estudiante
+
+        System.out.println("\\nCALIFICACIONES ACTUALIZADAS");
+        for (int i = 0; i < notas.length; i++) {
+            System.out.println("Posicion " + i + ": " + notas[i]);
+        }
+    }
+}`,
+  'SistemaIntercambio.java': `package ordenamientodatos;
+
+public class SistemaIntercambio {
+    public static void main(String[] args) {
+        int[] notas = {17, 10, 15, 8, 19};
+
+        if (notas[0] > notas[1]) {
+            int temporal = notas[0];
+            notas[0] = notas[1];
+            notas[1] = temporal;
+        }
+        intercambiar(notas, 2, 3);
+        for (int n : notas) System.out.print(n + " ");
+    }
+
+    public static void intercambiar(int[] arreglo, int pos1, int pos2) {
+        int temporal = arreglo[pos1];
+        arreglo[pos1] = arreglo[pos2];
+        arreglo[pos2] = temporal;
+    }
+}`,
+  'SistemaOrdenamiento.java': `package ordenamientodatos;
+
+public class SistemaOrdenamiento {
+    public static void main(String[] args) {
+        int[] notas = {14, 18, 11, 20, 9, 16, 13, 15, 8, 19};
+        ordenarAscendente(notas);
+        mostrarNotas(notas);
+        ordenarDescendente(notas);
+        mostrarNotas(notas);
+    }
+
+    public static void mostrarNotas(int[] notas) {
+        for (int n : notas) System.out.print(n + " ");
+        System.out.println();
+    }
+
+    public static void ordenarAscendente(int[] notas) {
+        for (int i = 0; i < notas.length - 1; i++) {
+            boolean intercambio = false;
+            for (int j = 0; j < notas.length - 1 - i; j++) {
+                if (notas[j] > notas[j + 1]) {
+                    int aux = notas[j];
+                    notas[j] = notas[j + 1];
+                    notas[j + 1] = aux;
+                    intercambio = true;
+                }
+            }
+            if (!intercambio) break;
+        }
+    }
+
+    public static void ordenarDescendente(int[] notas) {
+        for (int i = 0; i < notas.length - 1; i++) {
+            boolean intercambio = false;
+            for (int j = 0; j < notas.length - 1 - i; j++) {
+                if (notas[j] < notas[j + 1]) {
+                    int aux = notas[j];
+                    notas[j] = notas[j + 1];
+                    notas[j + 1] = aux;
+                    intercambio = true;
+                }
+            }
+            if (!intercambio) break;
+        }
+    }
+}`
+};
+
+let activeRawFile = 'SistemaOrdenamiento.java';
+
+function openCodeModal() {
+  const tabs = document.getElementById('rawCodeTabs');
+  tabs.innerHTML = Object.keys(RAW_JAVA).map(f =>
+    `<button class="code-tab-btn ${f === activeRawFile ? 'active' : ''}" onclick="selectRawFile('${f}')">${f}</button>`
+  ).join('');
+  document.getElementById('rawCodePre').textContent = RAW_JAVA[activeRawFile];
+  document.getElementById('codeModal').classList.add('open');
+}
+
+function selectRawFile(name) {
+  activeRawFile = name;
+  openCodeModal();
+}
+
+function closeCodeModal() {
+  document.getElementById('codeModal').classList.remove('open');
+}
+
+function copyCurrentCode() {
+  navigator.clipboard.writeText(RAW_JAVA[activeRawFile]);
+  const btn = document.getElementById('copyCodeBtn');
+  btn.textContent = '¡Copiado!';
+  setTimeout(() => btn.textContent = 'Copiar código', 1500);
+}
+</script>
+</body>
+</html>

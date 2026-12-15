@@ -949,15 +949,21 @@ const CONFIG = {
         {
           id: 15,
           title: "Ordenación y Búsqueda",
-          description: "Técnicas para organizar y localizar elementos en colecciones de datos.",
-          materials: [],
+          description: "Simulación interactiva de algoritmos de ordenación y búsqueda aplicados a registros de calificaciones.",
+          materials: [
+            {
+              title: "Simulación interactiva - Ordenación y búsqueda",
+              file: "Desarrollo de Aplicaciones 1/Semana15/semana15_ordenamiento.html",
+              type: "html"
+            }
+          ],
           tasks: [
             {
-              id: 4,
-              title: "Búsqueda y Ordenamiento",
-              type: "documento",
-              status: "pendiente",
-              file: "#"
+              id: 39,
+              title: "Proyecto - Sistema de ordenamiento de notas",
+              type: "codigo",
+              status: "entregado",
+              file: "Desarrollo de Aplicaciones 1/Semana15/Semana15_CondoriMoreno.zip"
             }
           ]
         },
