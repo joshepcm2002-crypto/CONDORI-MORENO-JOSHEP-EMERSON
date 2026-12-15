@@ -649,15 +649,106 @@ const CONFIG = {
         {
           id: 14,
           title: "Grafos",
-          description: "Modelado de relaciones mediante vértices y aristas.",
-          materials: [],
+          description: "Modelado de rutas de transporte mediante vértices, aristas, recorrido y búsqueda.",
+          materials: [
+            {
+              title: "Método 1 - Registrar nueva ciudad",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 01.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 2 - Buscar ciudad por código o nombre",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 02.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 3 - Modificar información de ciudad",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 03.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 4 - Eliminar ciudad del sistema",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 04.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 5 - Mostrar todas las ciudades",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 05.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 6 - Registrar nueva carretera",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 06.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 7 - Modificar distancia de carretera",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 07.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 8 - Eliminar carretera existente",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 08.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 9 - Consultar conexiones directas",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 09.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 10 - Notación matemática G=(V,E)",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 10.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 11 - Representación del grafo",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 11.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 12 - Consultar grado de un vértice",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 12.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 13 - Identificar ciudades aisladas",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 13.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 14 - Verificar conexión directa",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 14.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 15 - Detección de ciclos",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 15.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 16 - Recorrido en anchura (BFS)",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 16.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 17 - Recorrido en profundidad (DFS)",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 17.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 18 - Rutas alternativas y distancia",
+              file: "Desarrollo de Aplicaciones 1/Semana14/METODO 18.jpeg",
+              type: "image"
+            }
+          ],
           tasks: [
             {
-              id: 5,
-              title: "Grafos",
+              id: 36,
+              title: "Proyecto 1 - Rutas de transporte UPLA",
               type: "codigo",
-              status: "pendiente",
-              file: "#"
+              status: "entregado",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto1_RutasTransporte_UPLA.zip"
             }
           ]
         },
