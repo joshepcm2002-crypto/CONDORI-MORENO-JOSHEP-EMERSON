@@ -282,11 +282,16 @@ document.addEventListener('DOMContentLoaded', () => {
                                     <span class="activity-kicker">SIMULACIÓN INTERACTIVA</span>
                                     <h3>${escapeHTML(material.title)}</h3>
                                 </div>
+                                <button class="btn interactive-fullscreen-btn" type="button" aria-label="Ver simulación en pantalla completa">
+                                    <i class="ph ph-corners-out"></i>
+                                    <span>Pantalla completa</span>
+                                </button>
                                 <iframe
                                     class="interactive-preview"
                                     src="${escapeHTML(material.file)}"
                                     title="${escapeHTML(material.title)}"
                                     loading="eager"
+                                    allowfullscreen
                                 ></iframe>
                             </article>
                         `;
@@ -336,6 +341,39 @@ document.addEventListener('DOMContentLoaded', () => {
             weekGrid.innerHTML = taskCards.length
                 ? taskCards.join('')
                 : '<p class="empty-week-state">Aún no hay actividades o evidencias registradas para esta semana.</p>';
+
+            document.querySelectorAll('.interactive-fullscreen-btn').forEach(button => {
+                button.addEventListener('click', async () => {
+                    const card = button.closest('.material-card--interactive');
+                    if(!card) return;
+
+                    try {
+                        if(document.fullscreenElement) {
+                            await document.exitFullscreen();
+                        } else if(card.requestFullscreen) {
+                            await card.requestFullscreen();
+                        } else if(card.webkitRequestFullscreen) {
+                            card.webkitRequestFullscreen();
+                        }
+                    } catch(error) {
+                        console.error('No se pudo activar el modo de pantalla completa.', error);
+                    }
+                });
+            });
+
+            document.addEventListener('fullscreenchange', () => {
+                document.querySelectorAll('.interactive-fullscreen-btn').forEach(button => {
+                    const card = button.closest('.material-card--interactive');
+                    const isFullscreen = document.fullscreenElement === card;
+                    button.querySelector('span').textContent = isFullscreen
+                        ? 'Salir de pantalla completa'
+                        : 'Pantalla completa';
+                    button.querySelector('i').className = isFullscreen
+                        ? 'ph ph-corners-in'
+                        : 'ph ph-corners-out';
+                });
+            });
+
             document.querySelectorAll('.week-materials-grid button, .task-action button').forEach(button => {
                 button.addEventListener('click', () => {
                     window.openVisor(button.dataset.title, button.dataset.file);
