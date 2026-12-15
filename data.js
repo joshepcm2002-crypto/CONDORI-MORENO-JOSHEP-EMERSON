@@ -830,6 +830,96 @@ const CONFIG = {
               title: "Proyecto 2 - Método 18 - Sistema de recomendaciones",
               file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 18.jpeg",
               type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 1 - Registrar instalación logística",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 1.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 2 - Buscar instalación por código",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 2.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 3 - Modificar instalación logística",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 3.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 4 - Eliminar instalación logística",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 4.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 5 - Registrar ruta logística",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 5.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 6 - Modificar pesos de una ruta",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 6.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 7 - Eliminar ruta existente",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 7.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 8 - Obtener lista de adyacencia",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 8.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 9 - Obtener matriz de adyacencia",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 9.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 10 - Grado de entrada y salida",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 10.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 11 - Obtener instalaciones aisladas",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 11.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 12 - Recorridos BFS y DFS",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 12.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 13 - Optimización con Dijkstra",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 13.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 14 - Rutas alternativas y métricas",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 14.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 15 - Destinos inalcanzables",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 15.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 16 - Instalaciones estratégicas",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 16.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 17 - Impacto de eliminar una ruta",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 17.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 3 - Método 18 - Resumen matemático y carga de datos",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/PROYECTO 03 METODO 18.jpeg",
+              type: "image"
             }
           ],
           tasks: [
@@ -846,6 +936,13 @@ const CONFIG = {
               type: "codigo",
               status: "entregado",
               file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/Proyecto2_RedAcademica_UPLA.zip"
+            },
+            {
+              id: 38,
+              title: "Proyecto 3 - Red logística UPLA",
+              type: "codigo",
+              status: "entregado",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto03/Proyecto3_RedLogistica_UPLA.zip"
             }
           ]
         },
