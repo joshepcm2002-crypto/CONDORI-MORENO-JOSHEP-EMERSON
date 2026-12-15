@@ -740,6 +740,96 @@ const CONFIG = {
               title: "Método 18 - Rutas alternativas y distancia",
               file: "Desarrollo de Aplicaciones 1/Semana14/METODO 18.jpeg",
               type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 1 - Registrar estudiante",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 1.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 2 - Buscar estudiante",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 2.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 3 - Modificar estudiante",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 3.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 4 - Eliminar estudiante",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 4.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 5 - Listar estudiantes",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 5.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 6 - Registrar relación académica",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 6.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 7 - Eliminar relación existente",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 7.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 8 - Consultar compañeros de estudio",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 8.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 9 - Relaciones compartidas",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 9.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 10 - Resumen matemático",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 10.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 11 - Grado de cada estudiante",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 11.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 12 - Estudiante más conectado",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 12.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 13 - Identificar estudiantes aislados",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 13.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 14 - Grupos de estudiantes conectados",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 14.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 15 - Buscar ruta de conexión",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 15.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 16 - Recorrido en anchura",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 16.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 17 - Recorrido en profundidad",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 17.jpeg",
+              type: "image"
+            },
+            {
+              title: "Proyecto 2 - Método 18 - Sistema de recomendaciones",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/PROYECTO 02 METODO 18.jpeg",
+              type: "image"
             }
           ],
           tasks: [
@@ -749,6 +839,13 @@ const CONFIG = {
               type: "codigo",
               status: "entregado",
               file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto1_RutasTransporte_UPLA.zip"
+            },
+            {
+              id: 37,
+              title: "Proyecto 2 - Red académica UPLA",
+              type: "codigo",
+              status: "entregado",
+              file: "Desarrollo de Aplicaciones 1/Semana14/Proyecto02/Proyecto2_RedAcademica_UPLA.zip"
             }
           ]
         },
