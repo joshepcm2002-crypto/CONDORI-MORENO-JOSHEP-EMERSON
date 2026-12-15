@@ -132,6 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Router de Funcionalidades SEGUN PAGINA (Compatible con file:// local usando Hash)
     const hashString = window.location.hash.substring(1); // Elimina el #
+    const queryString = window.location.search.substring(1);
     const isLocalVisor = document.getElementById('visorContainer') !== null;
     const isLocalSemana = document.getElementById('week-tasks-grid') !== null;
     
@@ -226,6 +227,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let activityId = parseInt(hashString) || 1;
         if(hashString.includes('id=')) {
             activityId = parseInt(new URLSearchParams(hashString).get('id')) || 1;
+        }
+        if(queryString.includes('id=')) {
+            activityId = parseInt(new URLSearchParams(queryString).get('id')) || activityId;
         }
 
         document.title = `Portafolio | Semana ${String(activityId).padStart(2, '0')}`;
