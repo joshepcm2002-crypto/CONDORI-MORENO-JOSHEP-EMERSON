@@ -776,6 +776,25 @@ body.page-exiting .main {
   align-items: center;
 }
 
+.material-card--interactive {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  align-items: center;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.interactive-preview {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: min(78vh, 920px);
+  min-height: 620px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 14px;
+  background: #041322;
+}
+
 .material-preview {
   grid-column: 1 / -1;
   display: block;
@@ -814,6 +833,15 @@ body.page-exiting .main {
 @media (max-width: 480px) {
   .material-card--image {
     grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .material-card--interactive {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .interactive-preview {
+    height: 72vh;
+    min-height: 520px;
   }
 
   .material-card--image > .btn {

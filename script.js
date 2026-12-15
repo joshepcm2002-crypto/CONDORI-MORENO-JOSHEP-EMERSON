@@ -274,6 +274,24 @@ document.addEventListener('DOMContentLoaded', () => {
                         ? `<a class="btn" href="${escapeHTML(material.file)}" download><i class="ph ph-download-simple"></i> Descargar</a>`
                         : `<button class="btn" type="button" data-title="${escapeHTML(material.title)}" data-file="${escapeHTML(material.file)}"><i class="ph ph-eye"></i> Visualizar</button>`;
 
+                    if(material.type === 'html') {
+                        return `
+                            <article class="material-card material-card--interactive">
+                                <div class="task-icon"><i class="ph ${iconClass}"></i></div>
+                                <div class="material-card-copy">
+                                    <span class="activity-kicker">SIMULACIÓN INTERACTIVA</span>
+                                    <h3>${escapeHTML(material.title)}</h3>
+                                </div>
+                                <iframe
+                                    class="interactive-preview"
+                                    src="${escapeHTML(material.file)}"
+                                    title="${escapeHTML(material.title)}"
+                                    loading="eager"
+                                ></iframe>
+                            </article>
+                        `;
+                    }
+
                     return `
                         <article class="material-card${material.type === 'image' ? ' material-card--image' : ''}">
                             <div class="task-icon"><i class="ph ${iconClass}"></i></div>
