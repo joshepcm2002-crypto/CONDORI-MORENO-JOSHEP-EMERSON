@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
 
-            document.querySelectorAll('.week-materials-grid button, .task-action button').forEach(button => {
+            document.querySelectorAll('.week-materials-grid button:not(.interactive-fullscreen-btn), .task-action button').forEach(button => {
                 button.addEventListener('click', () => {
                     window.openVisor(button.dataset.title, button.dataset.file);
                 });
