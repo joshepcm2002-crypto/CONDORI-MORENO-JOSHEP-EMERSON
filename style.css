@@ -823,6 +823,16 @@ body.page-exiting .main {
   background: #041322;
 }
 
+.interactive-preview:fullscreen,
+.interactive-preview:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background: #041322;
+}
+
 .material-preview {
   grid-column: 1 / -1;
   display: block;

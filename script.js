@@ -345,15 +345,18 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.interactive-fullscreen-btn').forEach(button => {
                 button.addEventListener('click', async () => {
                     const card = button.closest('.material-card--interactive');
-                    if(!card) return;
+                    const iframe = card ? card.querySelector('.interactive-preview') : null;
+                    if(!iframe) return;
 
                     try {
                         if(document.fullscreenElement) {
                             await document.exitFullscreen();
+                        } else if(iframe.requestFullscreen) {
+                            await iframe.requestFullscreen();
+                        } else if(iframe.webkitRequestFullscreen) {
+                            iframe.webkitRequestFullscreen();
                         } else if(card.requestFullscreen) {
                             await card.requestFullscreen();
-                        } else if(card.webkitRequestFullscreen) {
-                            card.webkitRequestFullscreen();
                         }
                     } catch(error) {
                         console.error('No se pudo activar el modo de pantalla completa.', error);
@@ -364,7 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.addEventListener('fullscreenchange', () => {
                 document.querySelectorAll('.interactive-fullscreen-btn').forEach(button => {
                     const card = button.closest('.material-card--interactive');
-                    const isFullscreen = document.fullscreenElement === card;
+                    const iframe = card ? card.querySelector('.interactive-preview') : null;
+                    const isFullscreen = document.fullscreenElement === iframe || document.fullscreenElement === card;
                     button.querySelector('span').textContent = isFullscreen
                         ? 'Salir de pantalla completa'
                         : 'Pantalla completa';
