@@ -969,10 +969,64 @@ const CONFIG = {
         },
         {
           id: 16,
-          title: "Trabajo Final y Exposición",
-          description: "Presentación integradora de los contenidos del curso.",
-          materials: [],
-          tasks: []
+          title: "Simulador de Algoritmos",
+          description: "Infografías de los métodos del simulador y proyecto Java para visualizar algoritmos de ordenación y búsqueda.",
+          materials: [
+            {
+              title: "Método 01 - Ejecutar simulación de algoritmo",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 01.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 02 - Registrar paso de simulación",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 02.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 03 - Intercambiar dos elementos",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 03.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 04 - Ordenamiento Burbuja",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 04.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 05 - Ordenamiento por Inserción",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 05.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 06 - Ordenamiento por Selección",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 06.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 07 - Ordenamiento Rápido (QuickSort)",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 07.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 08 - Búsqueda Secuencial",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 08.jpeg",
+              type: "image"
+            },
+            {
+              title: "Método 09 - Búsqueda Binaria",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Metodo 09.jpeg",
+              type: "image"
+            }
+          ],
+          tasks: [
+            {
+              id: 40,
+              title: "Actividad - Simulador de algoritmos",
+              type: "codigo",
+              status: "entregado",
+              file: "Desarrollo de Aplicaciones 1/Semana16/Actividad Simulador.zip"
+            }
+          ]
         }
       ]
     }
